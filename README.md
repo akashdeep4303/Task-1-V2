@@ -13,6 +13,28 @@ A local, no-API-key service that recommends one of the seven stable team names f
 
 **Important:** this score measures agreement with the old bot's initial queue, not independently verified routing correctness. Historical first and final teams differ on 22.83% of requests. Recommendation: run a two-week shadow trial before switching off the vendor bot; do not treat the licence amount as realized savings.
 
+## How routing works
+
+The same trained classifier is used for offline predictions and the live service. The live path adds explicit policy checks and asks an employee to confirm policy adjustments; the scored `predictions.csv` stays aligned to the historical-label task.
+
+```mermaid
+flowchart LR
+    A[Request text and context] --> B[Word and character TF-IDF]
+    B --> C[Local logistic-regression classifier]
+    C --> D{Output path}
+    D -->|Batch scoring| E[Top team label]
+    E --> F[predictions.csv]
+    D -->|Employee screen / API| G[Policy guardrails]
+    G --> H{Policy adjustment or conflict?}
+    H -->|Yes| I[Show model route and policy reason]
+    I --> J[Employee confirms]
+    H -->|No| K{Model score below 70%?}
+    K -->|Yes| L[Flag for human review]
+    K -->|No| M[Show recommendation and reasons]
+```
+
+Batch predictions reproduce historical `team_label` with renamed teams normalized. The live service can adjust a clear fault to Repairs or an installation request away from Billing, but marks that result for confirmation. A low model score is a review signal, not a calibrated probability.
+
 ### Start here
 
 - [Decision memo to Ritu](./memo-to-ritu.md)
