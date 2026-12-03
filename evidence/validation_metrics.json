@@ -1,0 +1,80 @@
+{
+  "validation_cutoff": "2026-05-01",
+  "fit_rows": 9384,
+  "validation_rows": 1438,
+  "validation_period_start": "2026-05-01 00:59:00",
+  "validation_period_end": "2026-06-30 23:33:00",
+  "accuracy": 0.9596662030598053,
+  "macro_f1": 0.9574911973168438,
+  "errors": 58,
+  "class_report": {
+    "Billing": {
+      "precision": 0.9675925925925926,
+      "recall": 0.9812206572769953,
+      "f1-score": 0.9743589743589743,
+      "support": 213.0
+    },
+    "Consumables": {
+      "precision": 0.9471153846153846,
+      "recall": 0.9471153846153846,
+      "f1-score": 0.9471153846153846,
+      "support": 208.0
+    },
+    "Installations": {
+      "precision": 0.9363057324840764,
+      "recall": 0.9865771812080537,
+      "f1-score": 0.9607843137254902,
+      "support": 149.0
+    },
+    "Product Advice": {
+      "precision": 0.9530201342281879,
+      "recall": 0.9466666666666667,
+      "f1-score": 0.9498327759197325,
+      "support": 150.0
+    },
+    "Repairs": {
+      "precision": 0.9712230215827338,
+      "recall": 0.9619952494061758,
+      "f1-score": 0.9665871121718377,
+      "support": 421.0
+    },
+    "Returns & Replacement": {
+      "precision": 0.9810126582278481,
+      "recall": 0.9337349397590361,
+      "f1-score": 0.9567901234567902,
+      "support": 166.0
+    },
+    "Warranty Claims": {
+      "precision": 0.9398496240601504,
+      "recall": 0.9541984732824428,
+      "f1-score": 0.946969696969697,
+      "support": 131.0
+    },
+    "accuracy": 0.9596662030598053,
+    "macro avg": {
+      "precision": 0.9565884496844248,
+      "recall": 0.9587869360306793,
+      "f1-score": 0.9574911973168438,
+      "support": 1438.0
+    },
+    "weighted avg": {
+      "precision": 0.9599534705150287,
+      "recall": 0.9596662030598053,
+      "f1-score": 0.9596548022897918,
+      "support": 1438.0
+    }
+  },
+  "confidence_threshold": 0.7,
+  "review_coverage": 0.9568845618915159,
+  "accuracy_at_or_above_threshold": 0.9738372093023255,
+  "review_count": 62,
+  "resolution_rows": 10822,
+  "first_final_disagreement_rate": 0.22833117723156532,
+  "mean_transfers": 0.36056181851783403,
+  "transfer_counts": {
+    "0": 8126,
+    "1": 1490,
+    "2": 1206
+  },
+  "note": "The target is the vendor bot's initial team_label, not the resolution log's final_team. Confidence is an uncalibrated model probability."
+}
