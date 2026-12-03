@@ -2,6 +2,28 @@
 
 A local, no-API-key service that recommends one of the seven stable team names for a service request. It uses a TF-IDF word/character model and logistic regression; it does not send requests to an external service or store requests.
 
+## At a glance
+
+| | Result |
+|---|---:|
+| Chronological holdout agreement with the historical bot's initial team | **95.97%** (1,380 / 1,438) |
+| Expected blind-set exact accuracy | **95%** |
+| Vendor licence cost at stake | **₹3.2 lakh/year** (₹26,667/month) |
+| Paid model/API inference cost | **₹0/month**; hosting and support not yet priced |
+
+**Important:** this score measures agreement with the old bot's initial queue, not independently verified routing correctness. Historical first and final teams differ on 22.83% of requests. Recommendation: run a two-week shadow trial before switching off the vendor bot; do not treat the licence amount as realized savings.
+
+### Start here
+
+- [Decision memo to Ritu](./memo-to-ritu.md)
+- [Evaluation, error patterns, costs and limitations](./evidence.md)
+- [Submission responses and Monday handoff](./submission_form.md)
+- [`predictions.csv`](./predictions.csv) — one predicted team per blind-set request
+
+## Run the service
+
+The local API and employee screen can be run without a paid AI key. For installation and setup instructions, see [Run locally](#run-locally).
+
 ## Run locally
 
 Use Python 3.10 or newer. Keep the supplied data pack in this directory (the CSV filenames below are part of the pack).
